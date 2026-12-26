@@ -1,8 +1,19 @@
 # CareerTrack API
 
-A minimal ASP.NET Core REST API for tracking job applications. It exposes a small, testable CRUD surface and OpenAPI metadata without requiring a database or external package.
+**C# ve ASP.NET Core Minimal API ile iş başvurularını kaydeden, durumlarını güncelleyen ve filtreleyen REST servisi.**
 
-**Kısa Türkçe özet:** İş başvurularını kaydetmek, durumlarını güncellemek ve listelemek için hazırlanmış ASP.NET Core REST API örneği.
+Aynı anda birkaç şirkete başvurduğunuzda görüşmeye geçtiğiniz kayıtları ayrı görmek isteyebilirsiniz. CareerTrack bunu tek bir durum filtresiyle sağlar.
+
+## Örnek kullanım
+
+Bir kayıt oluşturup durumunu Applied değerinden Interview değerine değiştirin. Ardından `GET /api/applications?status=Interview` isteğiyle listeyi kontrol edin. Kayıtlar bellekte tutulduğu için sunucu yeniden başladığında değişiklikler kaybolur.
+
+## Çalıştırma
+
+.NET SDK ile proje klasöründe `dotnet run` çalıştırın. Terminalde yazan adresin sonuna `/api/applications` ekleyin.
+
+<details>
+<summary>Teknik ayrıntılar ve kurulum notları</summary>
 
 ## Features
 
@@ -33,3 +44,5 @@ curl -X POST http://localhost:5000/api/applications -H "Content-Type: applicatio
 ## Design note
 
 The API deliberately uses in-memory data, so records reset when the process stops. A database, user authentication, and pagination would be sensible next production steps.
+
+</details>
